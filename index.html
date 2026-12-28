@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="BrainTruck ile sözel, sayısal ve mantıksal bulmacaları çöz; zihnini her gün geliştir.">
+  <title>BrainTruck — Zihnini Harekete Geçir</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main id="app">
+
+    <section id="welcome-card" class="panel welcome-panel">
+      <div class="brand-mark">BT</div>
+      <p class="eyebrow">ZİHNİNİ HAREKETE GEÇİR</p>
+      <h1>Brain<span>Truck</span></h1>
+      <p class="welcome-copy">
+        Her gün biraz daha iyi düşün. Sözel, sayısal ve mantıksal bulmacalarla zihnini çalıştır.
+      </p>
+      <div class="welcome-features">
+        <span>✦ 3 kategori</span>
+        <span>✦ 5 seviye</span>
+        <span>✦ Günlük gelişim</span>
+      </div>
+      <button id="login-btn" class="btn btn-primary btn-large">
+        Oyuna Başla <span>→</span>
+      </button>
+      <p class="fine-print">İlerlemen bu cihazda otomatik saklanır.</p>
+    </section>
+
+    <section id="game-card" class="panel app-panel" hidden>
+
+      <header class="topbar">
+        <button class="brand-button" id="home-btn" aria-label="Ana sayfa">
+          <span class="brand-mark small">BT</span>
+          <span>BrainTruck</span>
+        </button>
+
+        <div class="top-player">
+          <span class="player-level" id="player-level">1</span>
+          <span>
+            <b id="player-rank">Çaylak</b>
+            <small id="player-xp">0 XP</small>
+          </span>
+        </div>
+      </header>
+
+      <div class="player-progress">
+        <div class="progress-track">
+          <span id="xp-progress"></span>
+        </div>
+        <small id="xp-next">Bir sonraki seviyeye 100 XP</small>
+      </div>
+
+      <section class="quick-stats" aria-label="Oyun istatistikleri">
+        <div>
+          <small>TOPLAM PUAN</small>
+          <strong id="total-score">0</strong>
+        </div>
+        <div>
+          <small>ÇÖZÜLEN</small>
+          <strong id="solved-count">0</strong>
+        </div>
+        <div>
+          <small>EN İYİ SERİ</small>
+          <strong id="best-streak">0</strong>
+        </div>
+      </section>
+
+      <section id="dashboard" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BUGÜN NE YAPALIM?</p>
+            <h2>Zihnini çalıştır.</h2>
+          </div>
+          <span class="date-chip" id="today-label"></span>
+        </div>
+
+        <div class="daily-card">
+          <div>
+            <span class="daily-icon">✦</span>
+            <div>
+              <b>Günlük hedef</b>
+              <p id="daily-summary">Bugün 5 bulmaca çöz.</p>
+            </div>
+          </div>
+          <div class="daily-progress">
+            <strong id="daily-count">0/5</strong>
+            <div class="progress-track">
+              <span id="daily-progress-fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">OYUN MODLARI</p>
+            <h3>Kategori seç</h3>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <button class="category-card verbal" data-category="sozel">
+            <span class="category-icon">Aa</span>
+            <span>
+              <b>Sözel</b>
+              <small>Kelime ve şifreler</small>
+            </span>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="category-card numeric" data-category="sayisal">
+            <span class="category-icon">＋</span>
+            <span>
+              <b>Sayısal</b>
+              <small>Sayılar ve örüntüler</small>
+            </span>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="category-card logic" data-category="mantik">
+            <span class="category-icon">◇</span>
+            <span>
+              <b>Mantık</b>
+              <small>Akıl yürütme</small>
+            </span>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="category-card mixed" data-category="karisik">
+            <span class="category-icon">✣</span>
+            <span>
+              <b>Karışık</b>
+              <small>Hepsinden biraz</small>
+            </span>
+            <span class="card-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="dashboard-bottom">
+          <button class="btn btn-secondary" id="stats-btn">
+            İstatistiklerim <span>↗</span>
+          </button>
+          <button class="btn btn-secondary" id="achievements-btn">
+            Başarımlar <span>✦</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="level-view" class="view" hidden>
+        <button class="back-link" id="level-back">
+          ← Kategorilere dön
+        </button>
+        <p class="eyebrow">YOLCULUĞUNU SEÇ</p>
+        <h2 id="level-title">Sözel</h2>
+        <p class="view-subtitle">
+          Kendine uygun zorluk seviyesini seç.
+        </p>
+        <div class="level-list" id="level-list"></div>
+      </section>
+
+      <section id="game-view" class="view" hidden>
+        <div class="game-nav">
+          <button class="back-link" id="game-back">← Menü</button>
+          <span class="game-category" id="game-category-label">
+            SÖZEL · SEVİYE 1
+          </span>
+          <span class="streak-pill">
+            🔥 <b id="streak-count">0</b>
+          </span>
+        </div>
+
+        <div class="question-progress">
+          <span id="question-number">SORU 1</span>
+          <span id="question-points">+20 PUAN</span>
+        </div>
+
+        <div class="question-heading">
+          <h2 id="deck-title">Bulmaca</h2>
+          <p id="deck-desc"></p>
+        </div>
+
+        <div id="deck-body" class="question-body"></div>
+
+        <div class="game-tools">
+          <button id="hint-btn" class="tool-button">☼ İpucu</button>
+          <button id="skip-btn" class="tool-button">Soruyu geç →</button>
+        </div>
+
+        <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+      </section>
+
+      <section id="stats-view" class="view" hidden>
+        <button class="back-link" id="stats-back">← Ana sayfa</button>
+        <p class="eyebrow">GELİŞİMİN</p>
+        <h2>İstatistiklerin</h2>
+        <div class="stats-grid" id="stats-grid"></div>
+        <h3 class="subsection-title">Kategori performansı</h3>
+        <div id="category-stats" class="category-stats"></div>
+      </section>
+
+      <section id="achievements-view" class="view" hidden>
+        <button class="back-link" id="achievements-back">← Ana sayfa</button>
+        <p class="eyebrow">KAZANDIKLARIN</p>
+        <h2>Başarımlar</h2>
+        <p class="view-subtitle">
+          Her adım, gelişiminin bir parçası.
+        </p>
+        <div id="achievement-list" class="achievement-list"></div>
+      </section>
+
+      <footer class="app-footer">
+        <span>BrainTruck</span>
+        <span>Her gün daha iyi düşün.</span>
+      </footer>
+
+    </section>
+  </main>
+
+  <script src="src/main.js" type="module"></script>
+</body>
+</html>
