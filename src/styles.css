@@ -1,0 +1,763 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-2: #0b1220;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --border: #334155;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 24px 16px 56px; }
+header {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px;
+}
+.brand h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+.brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pill {
+  background: var(--panel); border: 1px solid var(--border); padding: 6px 12px;
+  border-radius: 999px; font-size: 0.85rem;
+}
+button {
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+  transition: transform .08s ease, border-color .15s ease, background .15s ease;
+}
+button:hover { border-color: var(--accent); }
+button:active { transform: scale(0.98); }
+button.primary { background: var(--accent); color: #06121e; border-color: transparent; }
+button.success { background: var(--accent-2); color: #052e16; border-color: transparent; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.cat-card {
+  text-align: left; display: flex; flex-direction: column; gap: 8px;
+  padding: 18px; border-radius: 14px; background: var(--panel);
+}
+.cat-num { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
+.cat-title { font-size: 1.15rem; font-weight: 700; }
+.cat-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+.guide-box {
+  margin-top: 22px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px;
+}
+.guide-header {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+}
+.guide-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+}
+.guide-item {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+.guide-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--accent); }
+.guide-item p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.deck-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { background: var(--panel-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; color: var(--accent); }
+.prompt { font-size: 1.05rem; line-height: 1.55; margin: 10px 0 18px; }
+.input-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+input[type="text"], input[type="number"] {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font-size: 1rem; min-width: 200px;
+}
+.grid { display: inline-grid; gap: 6px; margin: 12px 0; }
+.cell {
+  width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2);
+  font-weight: 700; font-size: 1rem; padding: 0;
+}
+.cell.on { background: #facc15; color: #1e293b; border-color: #eab308; }
+.cell.fixed { background: #334155; color: #e2e8f0; cursor: default; }
+.cell input { width: 100%; height: 100%; text-align: center; border: none; background: transparent; color: inherit; font-weight: 700; min-width: 0; padding: 0; }
+.ineq-wrap { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.ineq-row { display: flex; align-items: center; gap: 6px; }
+.ineq-op { width: 22px; text-align: center; color: var(--accent); font-weight: 700; }
+.pyramid { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 14px 0; }
+.pyr-row { display: flex; gap: 8px; }
+.feedback { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2); }
+.feedback.ok { border-color: var(--accent-2); color: #86efac; }
+.feedback.err { border-color: var(--danger); color: #fca5a5; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.log-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+.log-table td { border-top: 1px solid var(--border); padding: 8px 6px; }
+```[span_7](start_span)[span_7](end_span)
+
+### `src/generators.js`
+```javascript
+const ALPHABET = [
+  "A","B","C","Ç","D","E","F","G","Ğ","H","I","İ","J","K","L","M",
+  "N","O","Ö","P","R","S","Ş","T","U","Ü","V","Y","Z"
+];
+
+const WORD_BANK = [
+  "KALEM","DEFTER","ORMAN","BULUT","DENİZ","YILDIZ","KÖPRÜ","GÜNEŞ",
+  "ÇİÇEK","KITAP","BAHÇE","RÜZGAR","DALGA","KARTOPU","MERAK","ZAMAN"
+];
+
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+function shiftText(text, shift) {
+  return [...text].map((ch) => {
+    const idx = ALPHABET.indexOf(ch);
+    if (idx === -1) return ch;
+    const next = (idx + shift + ALPHABET.length * 10) % ALPHABET.length;
+    return ALPHABET[next];
+  }).join("");
+}
+
+function multisetKey(str) {
+  return [...str].sort().join("");
+}
+
+export function genCipherWord(level) {
+  const shift = level <= 2 ? 1 : level <= 4 ? 2 : 3;
+  const word = pick(WORD_BANK);
+  const cipher = shiftText(word, shift);
+  return {
+    id: `cipher-${level}-${cipher}-${shift}`,
+    category: "sozel",
+    type: "Şifreli Sözcük",
+    level,
+    prompt: `Her harf alfabede ${shift} adım ileri kaydırılarak şifrelendi. Şifreli sözcüğü çöz: ${cipher}`,
+    hint: `Alfabede ${shift} adım geri git.`,
+    kind: "text",
+    verify: (val) => val.trim().toLocaleUpperCase("tr-TR") === word,
+    solutionText: `${word} (kaydırma: -${shift})`
+  };
+}
+
+export function genAnagram(level) {
+  const word = pick(WORD_BANK.filter((w) => w.length >= (level >= 4 ? 6 : 5)));
+  const chars = [...word];
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = randInt(0, i);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  const scrambled = chars.join("");
+  const targetKey = multisetKey(word);
+  return {
+    id: `anagram-${level}-${scrambled}`,
+    category: "sozel",
+    type: "Anagram",
+    level,
+    prompt: `"${scrambled}" harflerinin tamamını birer kez kullanarak anlamlı bir Türkçe sözcük yaz.`,
+    hint: `${word.length} harfli bir sözcük.`,
+    kind: "text",
+    verify: (val) => {
+      const clean = val.trim().toLocaleUpperCase("tr-TR");
+      return clean.length === word.length && multisetKey(clean) === targetKey && clean !== scrambled;
+    },
+    solutionText: word
+  };
+}
+
+export function genDeletedLetters(level) {
+  const word = pick(WORD_BANK.filter((w) => w.length >= 6));
+  const dropCount = level <= 2 ? 1 : 2;
+  const indices = [...Array(word.length).keys()];
+  const dropped = [];
+  for (let k = 0; k < dropCount; k++) {
+    const pos = randInt(0, indices.length - 1);
+    const idx = indices.splice(pos, 1)[0];
+    dropped.push(word[idx]);
+  }
+  const remainingSorted = [...word]
+    .filter((_, i) => !indices.includes(i))
+    .sort((a, b) => a.localeCompare(b, "tr-TR"))
+    .join("");
+  const droppedKey = multisetKey(dropped.join(""));
+  return {
+    id: `deleted-${level}-${remainingSorted}-${dropCount}`,
+    category: "sozel",
+    type: "Silinen Harfler",
+    level,
+    prompt: `Bir sözcükten ${dropCount} harf silinip kalanlar alfabetik sıralandı: ${remainingSorted}. Silinen harf(ler)i yaz (örn: E veya EK).`,
+    hint: `Sözcük toplam ${word.length} harfli.`,
+    kind: "text",
+    verify: (val) => {
+      const clean = val.trim().toLocaleUpperCase("tr-TR").replace(/[^A-ZÇĞİÖŞÜ]/g, "");
+      return multisetKey(clean) === droppedKey;
+    },
+    solutionText: `${dropped.sort((a, b) => a.localeCompare(b, "tr-TR")).join(", ")} (örnek sözcük: ${word})`
+  };
+}
+
+export function genPyramid(level) {
+  const rows = level <= 2 ? 3 : 4;
+  const base = Array.from({ length: rows }, () => randInt(1, 6));
+  const pyr = [base];
+  for (let r = 1; r < rows; r++) {
+    const prev = pyr[r - 1];
+    const curr = [];
+    for (let c = 0; c < prev.length - 1; c++) {
+      curr.push(prev[c] + prev[c + 1]);
+    }
+    pyr.push(curr);
+  }
+  const top = pyr[rows - 1][0];
+  const pyramidRows = [...pyr].reverse();
+  const maskSet = new Set();
+  const maskCount = level <= 2 ? 2 : 3;
+  while (maskSet.size < maskCount) {
+    const r = randInt(0, rows - 1);
+    const c = randInt(0, pyramidRows[r].length - 1);
+    if (r === 0 && c === 0) continue;
+    maskSet.add(`${r}:${c}`);
+  }
+  return {
+    id: `pyramid-${level}-${top}-${[...maskSet].join("-")}`,
+    category: "sayisal",
+    type: "Piramit",
+    level,
+    prompt: "Her kutudaki sayı, altındaki iki komşu kutunun toplamına eşittir. Eksik kutuları doldur.",
+    hint: "En alttaki satırdan başlayarak toplama kuralını kontrol et.",
+    kind: "pyramid",
+    rows: pyramidRows.map((row, r) =>
+      row.map((val, c) => ({ val, hidden: maskSet.has(`${r}:${c}`) }))
+    ),
+    verify: (answers) =>
+      pyramidRows.every((row, r) =>
+        row.every((val, c) => !maskSet.has(`${r}:${c}`) || Number(answers[`${r}:${c}`]) === val)
+      ),
+    solutionText: `Tepe değeri ${top} olacak şekilde tüm satırlar alt toplamlarla sağlanır.`
+  };
+}
+
+export function genNumberPuzzle(level) {
+  const a = randInt(2, 9);
+  const b = randInt(2, 6);
+  const c = randInt(1, 9);
+  const multFirst = level >= 3;
+  const target = multFirst ? a * b + c : a + b;
+  return {
+    id: `num-${level}-${a}-${b}-${c}-${multFirst}`,
+    category: "sayisal",
+    type: "Sayı Bilmecesi",
+    level,
+    prompt: multFirst
+      ? `İşlem önceliğini koruyarak ? değerini bul: ${a} × ${b} + ? = ${target + c}`
+      : `Eşitliği sağlayan ? değerini bul: ${a} + ? = ${target + c}`,
+    hint: "Çarpma/bölme toplama/çıkarmadan önce yapılır.",
+    kind: "number",
+    verify: (val) => Number(val) === c,
+    solutionText: String(c)
+  };
+}
+
+export function genInequality(level) {
+  const n = level <= 2 ? 3 : 4;
+  const base = Array.from({ length: n }, (_, i) => i + 1);
+  const grid = Array.from({ length: n }, (_, r) =>
+    base.map((_, c) => base[(r + c) % n])
+  );
+  const hOps = Array.from({ length: n }, (_, r) =>
+    Array.from({ length: n - 1 }, (_, c) => (grid[r][c] < grid[r][c + 1] ? "<" : ">"))
+  );
+  const fixed = new Set();
+  for (let i = 0; i < n; i++) fixed.add(`${i}:${i}`);
+  return {
+    id: `ineq-${level}-${n}-${hOps.flat().join("")}`,
+    category: "sayisal",
+    type: "Eşitsizlik",
+    level,
+    prompt: `1–${n} sayılarını her satır ve sütunda birer kez olacak ve < / > işaretlerini sağlayacak biçimde yerleştir.`,
+    hint: "Sabitlenen çapraz hücrelerden yola çıkarak satır/sütun eksiklerini tamamla.",
+    kind: "inequality",
+    n,
+    grid,
+    hOps,
+    fixed,
+    verify: (answers) => {
+      const board = Array.from({ length: n }, (_, r) =>
+        Array.from({ length: n }, (_, c) =>
+          fixed.has(`${r}:${c}`) ? grid[r][c] : Number(answers[`${r}:${c}`])
+        )
+      );
+      for (let r = 0; r < n; r++) {
+        const seen = new Set(board[r]);
+        if (seen.size !== n || [...seen].some((v) => !(v >= 1 && v <= n))) return false;
+        for (let c = 0; c < n - 1; c++) {
+          if (hOps[r][c] === "<" && !(board[r][c] < board[r][c + 1])) return false;
+          if (hOps[r][c] === ">" && !(board[r][c] > board[r][c + 1])) return false;
+        }
+      }
+      for (let c = 0; c < n; c++) {
+        const seen = new Set(board.map((row) => row[c]));
+        if (seen.size !== n) return false;
+      }
+      return true;
+    },
+    solutionText: grid.map((r) => r.join(" ")).join(" / ")
+  };
+}
+
+export function genTruthLiar(level) {
+  const scenarios = [
+    {
+      statements: [
+        "Ali: Ben yalancıyım.",
+        "Bora: Ali doğru söylüyor."
+      ],
+      options: ["Ali: Yalancı, Bora: Yalancı", "Ali: Doğrucu, Bora: Yalancı", "Ali: Yalancı, Bora: Doğrucu"],
+      answer: "Ali: Yalancı, Bora: Yalancı",
+      explanation: "Yalancı 'yalancıyım' diyemez; bu yüzden Ali yalancıdır ve Bora'nın iddiası da yalandır."
+    },
+    {
+      statements: [
+        "Can: Derya yalancıdır.",
+        "Derya: İkimiz farklı gruptayız."
+      ],
+      options: ["Can: Doğrucu, Derya: Yalancı", "Can: Yalancı, Derya: Doğrucu", "İkisi de Doğrucu"],
+      answer: "Can: Doğrucu, Derya: Yalancı",
+      explanation: "Can doğruysa Derya yalancıdır; Derya yalancıysa 'farklı gruptayız' ifadesi de yalanlanır ve tutarlılık sağlanır."
+    },
+    {
+      statements: [
+        "Ece: Aramızda tam 1 doğrucu var.",
+        "Fuat: Ece belirsiz değil, yalancıdır.",
+        "Gaye: Fuat doğru söylüyor."
+      ],
+      options: ["Ece: Doğrucu, Fuat: Yalancı, Gaye: Yalancı", "Ece: Yalancı, Fuat: Doğrucu, Gaye: Doğrucu", "Ece: Belirsiz, Fuat: Doğrucu, Gaye: Yalancı"],
+      answer: "Ece: Doğrucu, Fuat: Yalancı, Gaye: Yalancı",
+      explanation: "Ece doğruysa tam 1 doğrucu vardır; Fuat ve Gaye yalancı olur."
+    }
+  ];
+  const s = level <= 2 ? scenarios[0] : level <= 4 ? scenarios[1] : scenarios[2];
+  return {
+    id: `tl-${level}-${s.statements.length}`,
+    category: "mantik",
+    type: "Doğru-Yalan",
+    level,
+    prompt: `${s.statements.join(" | ")} — Tutarlı rol dağılımını seç.`,
+    hint: "Çelişki doğuran varsayımı ele.",
+    kind: "choice",
+    options: s.options,
+    verify: (val) => val === s.answer,
+    solutionText: `${s.answer} (${s.explanation})`
+  };
+}
+
+export function genLights(level) {
+  const size = level <= 3 ? 3 : 4;
+  const target = Array.from({ length: size * size }, () => true);
+  const state = [...target];
+  const moves = level <= 2 ? 2 : 3;
+  const toggle = (arr, idx) => {
+    const r = Math.floor(idx / size);
+    const c = idx % size;
+    [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
+      if (nr >= 0 && nr < size && nc >= 0 && nc < size) {
+        const i = nr * size + nc;
+        arr[i] = !arr[i];
+      }
+    });
+  };
+  for (let m = 0; m < moves; m++) toggle(state, randInt(0, size * size - 1));
+  return {
+    id: `lights-${level}-${size}-${state.map((x) => (x ? 1 : 0)).join("")}`,
+    category: "mantik",
+    type: "Lambalar",
+    level,
+    prompt: `Bir lambaya bastığında kendisi ve yatay/dikey komşuları durum değiştirir. Tüm lambaları yak (sarı yap).`,
+    hint: "Köşe ve kenar dokunuşları komşu sayısını sınırlar.",
+    kind: "lights",
+    size,
+    initialState: state,
+    toggle,
+    verify: (arr) => arr.every(Boolean),
+    solutionText: "Tüm hücreler sarı (yanık) olmalıdır."
+  };
+}
+
+export function genNumberGuess(level) {
+  const digits = level <= 2 ? 3 : 4;
+  const pool = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const secret = [];
+  while (secret.length < digits) {
+    const idx = randInt(0, pool.length - 1);
+    secret.push(pool.splice(idx, 1)[0]);
+  }
+  const secretStr = secret.join("");
+  const sampleGuess = [...secretStr].reverse().join("");
+  let plus = 0;
+  let minus = 0;
+  for (let i = 0; i < digits; i++) {
+    if (sampleGuess[i] === secretStr[i]) plus++;
+    else if (secretStr.includes(sampleGuess[i])) minus++;
+  }
+  return {
+    id: `guess-${level}-${secretStr}`,
+    category: "mantik",
+    type: "Sayı Tahmini (+/-)",
+    level,
+    prompt: `${digits} farklı rakamdan oluşan gizli sayıyı bul. İpucu: "${sampleGuess}" tahmini için ${plus}+ / ${minus}- (toplam rakam kümesi aynıdır).`,
+    hint: "Rakamları yer değiştirerek doğru konumu yakala.",
+    kind: "text",
+    verify: (val) => val.trim() === secretStr,
+    solutionText: secretStr
+  };
+}
+
+export const POOLS = {
+  sozel: [genCipherWord, genAnagram, genDeletedLetters],
+  sayisal: [genPyramid, genNumberPuzzle, genInequality],
+  mantik: [genTruthLiar, genLights, genNumberGuess]
+};
+
+export function generateQuestion(category, level, seenIds) {
+  const cats = category === "karisik" ? ["sozel", "sayisal", "mantik"] : [category];
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const cat = cats[attempt % cats.length];
+    const pool = POOLS[cat];
+    const fn = pool[randInt(0, pool.length - 1)];
+    const q = fn(level);
+    if (!seenIds.has(q.id)) return q;
+  }
+  return genNumberPuzzle(level);
+}
+```[span_8](start_span)[span_8](end_span)
+
+### `src/main.js`
+```javascript
+import { generateQuestion } from "./generators.js";
+
+const STORAGE_KEY = "braintruck_state_v1";
+
+const CATEGORIES = [
+  { id: "karisik", num: "1", title: "Karışık", desc: "Sözel, Sayısal ve Mantık havuzundan her tıklamada 3 farklı soru." },
+  { id: "sozel", num: "2", title: "Sözel", desc: "Şifreli Sözcük, Anagram ve Silinen Harfler." },
+  { id: "sayisal", num: "3", title: "Sayısal", desc: "Piramit, Sayı Bilmecesi ve Eşitsizlik." },
+  { id: "mantik", num: "4", title: "Mantık", desc: "Doğru-Yalan, Lambalar ve Sayı Tahmini (+/-)." }
+];
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return {
+      solved: Number(raw.solved) || 0,
+      seenIds: Array.isArray(raw.seenIds) ? raw.seenIds.slice(-300) : []
+    };
+  } catch {
+    return { solved: 0, seenIds: [] };
+  }
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    solved: state.solved,
+    seenIds: state.seenIds.slice(-300)
+  }));
+}
+
+const state = {
+  ...loadState(),
+  view: "menu",
+  category: "karisik",
+  deck: [],
+  index: 0,
+  results: [],
+  feedback: null,
+  draftText: "",
+  draftMap: {},
+  draftLights: []
+};
+
+const currentLevel = () => Math.min(6, 1 + Math.floor(state.solved / 3));
+
+function startDeck(category) {
+  const seen = new Set(state.seenIds);
+  const deck = [];
+  for (let i = 0; i < 3; i++) {
+    const q = generateQuestion(category, currentLevel(), seen);
+    seen.add(q.id);
+    state.seenIds.push(q.id);
+    deck.push(q);
+  }
+  saveState(state);
+  state.category = category;
+  state.deck = deck;
+  state.index = 0;
+  state.results = [];
+  state.view = "deck";
+  initQuestionDraft(deck[0]);
+  render();
+}
+
+function initQuestionDraft(q) {
+  state.feedback = null;
+  state.draftText = "";
+  state.draftMap = {};
+  state.draftLights = q.kind === "lights" ? [...q.initialState] : [];
+}
+
+function submitAnswer(value) {
+  if (state.feedback) return;
+  const q = state.deck[state.index];
+  const ok = Boolean(q.verify(value));
+  if (ok) {
+    state.solved += 1;
+    saveState(state);
+  }
+  state.results.push({ type: q.type, ok, solutionText: q.solutionText });
+  state.feedback = {
+    ok,
+    text: ok ? "Doğru! Zorluk ilerlemesi güncellendi." : `Yanlış. Doğru yanıt: ${q.solutionText}`
+  };
+  render();
+}
+
+function nextStep() {
+  if (state.index + 1 < state.deck.length) {
+    state.index += 1;
+    initQuestionDraft(state.deck[state.index]);
+    render();
+  } else {
+    state.view = "summary";
+    render();
+  }
+}
+
+function renderGuideBadge() {
+  return `
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <rect width="44" height="44" rx="12" fill="#0b1220" stroke="#38bdf8"/>
+      <path d="M12 27h14l4-6h4" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="30" r="2.6" fill="#22c55e"/>
+      <circle cx="28" cy="30" r="2.6" fill="#22c55e"/>
+      <path d="M17 14h10M22 10v8" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  `;
+}
+
+function renderHowToPlay() {
+  return `
+    <section class="guide-box" aria-label="Nasıl Oynanır">
+      <div class="guide-header">
+        ${renderGuideBadge()}
+        <div>
+          <h2 style="margin:0;font-size:1.15rem;">Nasıl Oynanır?</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:0.9rem;">Kısa başlangıç rehberi — kademe seçimi yok, çözdükçe zorlaşır.</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <h3>1. Başlık Seç</h3>
+          <p>Karışık, Sözel, Sayısal veya Mantık kutusuna tıkla. Her tıklamada üst üste 3 yeni soru gelir.</p>
+        </div>
+        <div class="guide-item">
+          <h3>2. Çöz ve Doğrula</h3>
+          <p>Harf, sayı, piramit, eşitsizlik veya lamba tahtasını doldurup kontrol et. Yanıt anında denetlenir.</p>
+        </div>
+        <div class="guide-item">
+          <h3>3. Seviye Atla</h3>
+          <p>Doğru çözdükçe seviye yükselir ve bulmacalar otomatik zorlaşır. İlerlemen tarayıcıda saklanır.</p>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderQuestionBody(q) {
+  if (q.kind === "text" || q.kind === "number") {
+    const typeAttr = q.kind === "number" ? "number" : "text";
+    return `
+      <div class="input-row">
+        <input id="ansInput" type="${typeAttr}" value="${state.draftText}" placeholder="Yanıtını yaz..." />
+        <button class="primary" id="checkBtn">Kontrol Et</button>
+      </div>
+    `;
+  }
+  if (q.kind === "choice") {
+    return `
+      <div class="input-row">
+        ${q.options.map((opt) => `<button class="choiceBtn" data-val="${opt}">${opt}</button>`).join("")}
+      </div>
+    `;
+  }
+  if (q.kind === "lights") {
+    return `
+      <div class="grid" style="grid-template-columns: repeat(${q.size}, 48px);">
+        ${state.draftLights.map((on, i) => `
+          <button class="cell ${on ? "on" : ""}" data-light="${i}">${on ? "●" : "○"}</button>
+        `).join("")}
+      </div>
+      <div class="input-row">
+        <button class="primary" id="checkBtn">Durumu Kontrol Et</button>
+      </div>
+    `;
+  }
+  if (q.kind === "pyramid") {
+    return `
+      <div class="pyramid">
+        ${q.rows.map((row, r) => `
+          <div class="pyr-row">
+            ${row.map((cell, c) => {
+              const key = `${r}:${c}`;
+              if (!cell.hidden) return `<div class="cell fixed">${cell.val}</div>`;
+              return `<div class="cell"><input data-key="${key}" value="${state.draftMap[key] ?? ""}" /></div>`;
+            }).join("")}
+          </div>
+        `).join("")}
+      </div>
+      <div class="input-row">
+        <button class="primary" id="checkBtn">Piramidi Kontrol Et</button>
+      </div>
+    `;
+  }
+  if (q.kind === "inequality") {
+    return `
+      <div class="ineq-wrap">
+        ${q.grid.map((row, r) => `
+          <div class="ineq-row">
+            ${row.map((val, c) => {
+              const key = `${r}:${c}`;
+              const cellHtml = q.fixed.has(key)
+                ? `<div class="cell fixed">${val}</div>`
+                : `<div class="cell"><input data-key="${key}" value="${state.draftMap[key] ?? ""}" /></div>`;
+              const opHtml = c < q.n - 1 ? `<div class="ineq-op">${q.hOps[r][c]}</div>` : "";
+              return cellHtml + opHtml;
+            }).join("")}
+          </div>
+        `).join("")}
+      </div>
+      <div class="input-row">
+        <button class="primary" id="checkBtn">Tabloyu Kontrol Et</button>
+      </div>
+    `;
+  }
+  return "";
+}
+
+function render() {
+  const root = document.getElementById("app");
+  const header = `
+    <header>
+      <div class="brand">
+        <h1>BrainTruck</h1>
+        <p>Tek mod • Çözdükçe zorlaşan • Her tıklamada 3 soru</p>
+      </div>
+      <div class="stats">
+        <span class="pill">Seviye ${currentLevel()}</span>
+        <span class="pill">Çözülen: ${state.solved}</span>
+        <button id="resetBtn">Geçmişi Sıfırla</button>
+      </div>
+    </header>
+  `;
+
+  let body = "";
+  if (state.view === "menu") {
+    body = `
+      <div class="menu-grid">
+        ${CATEGORIES.map((c) => `
+          <button class="cat-card" data-cat="${c.id}">
+            <span class="cat-num">${c.num}</span>
+            <span class="cat-title">${c.title}</span>
+            <span class="cat-desc">${c.desc}</span>
+          </button>
+        `).join("")}
+      </div>
+      ${renderHowToPlay()}
+    `;
+  } else if (state.view === "deck") {
+    const q = state.deck[state.index];
+    body = `
+      <div class="deck-top">
+        <button id="homeBtn">← Ana Menü</button>
+        <span class="pill">Soru ${state.index + 1} / 3</span>
+      </div>
+      <div class="panel">
+        <div class="meta">
+          <span class="tag">${q.type}</span>
+          <span class="tag">Zorluk ${q.level}</span>
+        </div>
+        <div class="prompt">${q.prompt}</div>
+        ${renderQuestionBody(q)}
+        ${state.feedback ? `
+          <div class="feedback ${state.feedback.ok ? "ok" : "err"}">${state.feedback.text}</div>
+          <div class="actions">
+            <button class="success" id="nextBtn">${state.index < 2 ? "Sonraki Soru →" : "Tur Özeti →"}</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  } else {
+    const score = state.results.filter((r) => r.ok).length;
+    body = `
+      <div class="panel">
+        <h2>Tur Tamamlandı: ${score} / 3 Doğru</h2>
+        <table class="log-table">
+          ${state.results.map((r, i) => `
+            <tr>
+              <td>${i + 1}. ${r.type}</td>
+              <td>${r.ok ? "Doğru" : "Yanlış"}</td>
+              <td>${r.solutionText}</td>
+            </tr>
+          `).join("")}
+        </table>
+        <div class="actions">
+          <button class="primary" id="againBtn">Yeni 3 Soru</button>
+          <button id="homeBtn">Ana Menü</button>
+        </div>
+      </div>
+    `;
+  }
+
+  root.innerHTML = `<div class="container">${header}${body}</div>`;
+
+  document.getElementById("resetBtn")?.addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state.solved = 0;
+    state.seenIds = [];
+    state.view = "menu";
+    render();
+  });
+  document.querySelectorAll(".cat-card").forEach((el) =>
+    el.addEventListener("click", () => startDeck(el.dataset.cat))
+  );
+  document.getElementById("homeBtn")?.addEventListener("click", () => {
+    state.view = "menu";
+    render();
+  });
+  document.getElementById("againBtn")?.addEventListener("click", () => startDeck(state.category));
+  document.getElementById("nextBtn")?.addEventListener("click", nextStep);
+
+  const q = state.deck[state.index];
+  document.getElementById("ansInput")?.addEventListener("input", (e) => {
+    state.draftText = e.target.value;
+  });
+  document.querySelectorAll(".cell input").forEach((inp) =>
+    inp.addEventListener("input", (e) => {
+      state.draftMap[e.target.dataset.key] = e.target.value;
+    })
+  );
+  document.querySelectorAll(".choiceBtn").forEach((btn) =>
+    btn.addEventListener("click", () => submitAnswer(btn.dataset.val))
+  );
+  document.querySelectorAll("[data-light]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (state.feedback) return;
+      q.toggle(state.draftLights, Number(btn.dataset.light));
+      render();
+    })
+  );
+  document.getElementById("checkBtn")?.addEventListener("click", () => {
+    if (q.kind === "lights") submitAnswer(state.draftLights);
+    else if (q.kind === "pyramid" || q.kind === "inequality") submitAnswer(state.draftMap);
+    else submitAnswer(state.draftText);
+  });
+}
+
+render();
+```[span_9](start_span)[span_9](end_span)
