@@ -10,3 +10,7 @@
 [hidden]{display:none!important}
 .pyramid{display:flex;flex-direction:column;gap:8px}.pyramid-row{display:flex;justify-content:center;gap:8px}.pyramid .cell{flex:0 0 58px;width:58px;height:52px}
 .tour-stars{font-size:56px;color:#ffc857;text-align:center;margin:8px 0;letter-spacing:8px}.move-count{text-align:center;opacity:.7}#deck-body .game-submit+.game-submit{margin-top:8px}
+.digit{display:inline-block;margin-left:6px;padding:6px 10px;border-radius:8px;color:#fff}.digit.hit{background:#1f8a5b}.digit.near{background:#a86b00}.digit.miss{background:#3a4256}
+#howto{margin:0 0 12px;opacity:.85}#howto summary{cursor:pointer;padding:6px 0}
+#resume-btn{width:100%;margin-bottom:16px}#day-streak{margin:4px 0 0;font-size:.8rem;opacity:.8}
+.daily-word{width:100%;margin-bottom:12px}.wboard{display:grid;grid-template-columns:repeat(5,52px);gap:6px;justify-content:center}.wcell{height:52px;display:grid;place-items:center;border:2px solid #3a4256;border-radius:8px;font-size:24px;font-weight:700}.wnote{text-align:center;min-height:1.4em}.wrow{display:flex;gap:3px;margin-bottom:6px}.wkey{flex:1;min-width:0;height:48px;padding:0;border:0;border-radius:6px;background:#3a4256;color:#fff;font-weight:700;font-size:15px}.wcell.hit,.wkey.hit{background:#1f8a5b;border-color:#1f8a5b;color:#fff}.wcell.near,.wkey.near{background:#a86b00;border-color:#a86b00;color:#fff}.wcell.miss{background:#3a4256;color:#fff}.wkey.miss{background:#161b28;color:#687086}.wshare{width:100%;height:140px;margin-top:8px}
