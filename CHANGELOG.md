@@ -1,13 +1,37 @@
+# Değişiklik Günlüğü
 
-# Changelog
+## 2.3
+### Eklendi
+- 3 soruluk turlar; yıldız, doğru sayısı ve puan gösteren sonuç ekranı
+- Doğru, yanlış ve tur sonu sesleri, sesi kapatma düğmesi
+- Lambalar için hamle sayacı, “Baştan al” düğmesi ve otomatik çözüm kontrolü
+- İlerlemeyi sıfırlama
+### Değişti
+- Görülen sorular uygulama kapansa da hatırlanıyor
+- “Başarımlar” adı “Başarılar” oldu
 
-## BrainTruck 2.0 – UX and gameplay update
+## 2.2
+### Değişti
+- Kelime havuzu 244 kelimeye çıkarıldı, kullanılan kelimeler hatırlanıyor
+- Harf kaydırma soruları: ileri ve geri, 1–5 harf; çözme, şifreleme ve zikzak tipleri
+### Düzeltildi
+- Sayı Piramidi artık piramit şeklinde görünüyor
 
-- Reworked the landing screen, dashboard, category/level selection and responsive game layout.
-- Added player XP, levels, score, streak tracking, daily goal, statistics and achievements.
-- Added local browser persistence for player progress.
-- Repaired arithmetic answer generation and Turkish-aware word validation.
-- Rebuilt truth/lie scenarios with unique consistent role assignments.
-- Added iterative `+ / −` feedback to the number guessing game.
-- Improved question identity generation, hints, solution reveal and navigation.
-- Added automated generator tests for answer correctness, puzzle uniqueness and Lights Out solvability.
+## 2.1
+### Değişti
+- Eşitsizlik ve Doğru-Yalan bulmacaları rastgele üretiliyor
+- Oyun ekranında istatistik kutuları gizleniyor
+### Düzeltildi
+- Silinen Harfler sorusunda cevabın gösterilmesi
+- Anagramda anlamsız harf dizilerinin kabul edilmesi
+- Çözüme baktıktan sonra puan alınabilmesi
+- Görünmeyen başarı bildirimi
+- Piramitte kurala uyan çözümlerin reddedilmesi
+- Lambalarda eksik çözüm açıklaması
+
+## 2.0
+- Açılış ekranı, ana panel, kategori ve seviye seçimi yenilendi
+- XP, oyuncu seviyesi, puan, seri, günlük hedef, istatistikler ve başarılar eklendi
+- İlerleme tarayıcıda saklanmaya başladı
+- Aritmetik cevap üretimi ve Türkçe kelime doğrulaması onarıldı
+- Sayı tahminine +/− geri bildirimi ve otomatik testler eklendi
