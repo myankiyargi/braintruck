@@ -1,5 +1,5 @@
 const ALPHABET = ["A","B","C","Ç","D","E","F","G","Ğ","H","I","İ","J","K","L","M","N","O","Ö","P","R","S","Ş","T","U","Ü","V","Y","Z"];
-const WORD_BANK = ["KALEM","DEFTER","ORMAN","BULUT","DENİZ","YILDIZ","KÖPRÜ","GÜNEŞ","ÇİÇEK","KİTAP","BAHÇE","RÜZGAR","DALGA","KARTOPU","MERAK","ZAMAN"];
+const WORD_BANK = "KALEM DEFTER ORMAN BULUT DENİZ YILDIZ KÖPRÜ GÜNEŞ ÇİÇEK KİTAP BAHÇE RÜZGAR DALGA KARTOPU MERAK ZAMAN EMLAK KELAM MASA KAPI PENCERE OKUL SINIF ÖĞRETMEN ARKADAŞ YAPRAK TOPRAK NEHİR VAPUR KÖRFEZ SOKAK ŞEHİR MEYVE SEBZE PORTAKAL KARPUZ ÇİLEK KİRAZ BALIK SERÇE KARTAL TAVŞAN SİNCAP MERCAN YAĞMUR FIRTINA ŞİMŞEK GEZEGEN SANDAL LİMAN FENER HARİTA PUSULA BİSİKLET UÇURTMA OYUNCAK MÜZİK RESİM HEYKEL ROMAN MASAL ELMA ARMUT ERİK ÜZÜM İNCİR KAYISI ŞEFTALİ KAVUN LİMON AYVA CEVİZ FINDIK BADEM DOMATES BİBER PATLICAN KABAK SOĞAN MARUL HAVUÇ TURP ISPANAK PIRASA FASULYE NOHUT BUĞDAY PİRİNÇ EKMEK PEYNİR ZEYTİN YOĞURT ÇORBA BÖREK SİMİT REÇEL ŞEKER ASLAN KAPLAN ZÜRAFA MAYMUN KOYUN KEÇİ İNEK TAVUK HOROZ ÖRDEK LEYLEK KARGA GÜVERCİN BAYKUŞ PENGUEN YUNUS BALİNA AHTAPOT YENGEÇ KURBAĞA YILAN TİMSAH KİRPİ GEYİK CEYLAN TİLKİ KELEBEK KARINCA ÇEKİRGE TEPE VADİ IRMAK KIYI KAYA ÇAKIL FİDAN ÇINAR MEŞE KAVAK SÖĞÜT ZAMBAK LALE PAPATYA MENEKŞE KARANFİL SÜMBÜL NERGİS BAHAR SONBAHAR MEVSİM GÖKYÜZÜ TOPAÇ DOLU KIRAĞI AYAZ SANDALYE MASAÜSTÜ DOLAP YATAK YASTIK YORGAN PERDE HALI KİLİM AYNA SAAT LAMBA TABAK ÇATAL KAŞIK BIÇAK BARDAK SÜRAHİ TENCERE TAVA ANAHTAR ÇANTA CÜZDAN ŞEMSİYE GÖZLÜK MAKAS SİLGİ CETVEL PERGEL BOYA SÖZLÜK TAHTA TEBEŞİR DOKTOR HEMŞİRE MÜHENDİS MİMAR AVUKAT PİLOT KAPTAN TERZİ BERBER FIRINCI ÇİFTÇİ MARANGOZ RESSAM YAZAR ŞAİR AŞÇI UÇAK TREN GEMİ KAYIK OTOBÜS KAMYON TRAKTÖR ROKET KASABA CADDE MEYDAN PAZAR MARKET MÜZE TİYATRO SİNEMA HASTANE ECZANE BELEDİYE SEVGİ SAYGI DOSTLUK BARIŞ UMUT CESARET SABIR NEŞE HUZUR BİLGİ AKIL HAYAL OYUN BULMACA SATRANÇ FUTBOL YÜZME KOŞU GİTAR KEMAN DAVUL FLÜT ŞARKI DANS".split(" ");
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const normalizeTR = (value) => String(value ?? "").normalize("NFC").trim().toLocaleUpperCase("tr-TR").replace(/\s+/g, " ");
@@ -8,34 +8,55 @@ function shiftText(text, shift) {
   return [...text].map((ch) => { const idx = ALPHABET.indexOf(ch); return idx < 0 ? ch : ALPHABET[(idx + shift + ALPHABET.length) % ALPHABET.length]; }).join("");
 }
 
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=randInt(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const HISTORY_KEY="braintruck.words";
+let recent=[]; try{recent=JSON.parse(localStorage.getItem(HISTORY_KEY))||[];}catch{}
+function pickWord(filter=()=>true){
+  const all=WORD_BANK.filter(filter), fresh=all.filter(w=>!recent.includes(w));
+  const word=pick(fresh.length?fresh:all);
+  recent=[...recent.filter(w=>w!==word),word].slice(-250);
+  try{localStorage.setItem(HISTORY_KEY,JSON.stringify(recent));}catch{}
+  return word;
+}
+
 export function genCipherWord(level) {
-  const shift = level <= 2 ? 1 : level <= 4 ? 2 : 3;
-  const word = pick(WORD_BANK); const cipher = shiftText(word, shift);
-  return { id: `cipher-${level}-${word}-${shift}`, category:"sozel", type:"Şifreli Sözcük", level,
-    prompt:`Her harf Türk alfabesinde ${shift} adım ileri kaydırılarak şifrelendi. Sözcüğü çöz: ${cipher}`,
-    hint:`Türk alfabesinde ${shift} adım geri git.`, kind:"text", verify:(v)=>normalizeTR(v)===word, solutionText:`${word} (kaydırma: -${shift})` };
+  const shift=randInt(1,level<=2?2:level<=4?4:5), dir=pick([1,-1]);
+  const word=pickWord(w=>w.length<=level+4);
+  const mode=pick(level>=3?["coz","sifrele","zikzak"]:["coz","sifrele"]);
+  const way=(d)=>d>0?"ileri":"geri";
+  const cipher=[...word].map((ch,i)=>shiftText(ch,shift*(mode==="zikzak"&&i%2?-dir:dir))).join("");
+  const answer=mode==="sifrele"?cipher:word;
+  const prompt={
+    coz:`Her harf Türk alfabesinde ${shift} harf ${way(dir)} kaydırıldı: ${cipher}. Gizli sözcüğü yaz.`,
+    sifrele:`${word} sözcüğünü şifrele: her harfi alfabede ${shift} harf ${way(dir)} kaydır.`,
+    zikzak:`Zikzak şifre: 1., 3., 5. harfler ${shift} harf ${way(dir)}, diğerleri ${shift} harf ${way(-dir)} kaydırıldı: ${cipher}. Gizli sözcüğü yaz.`
+  }[mode];
+  return { id:`cipher-${level}-${mode}-${word}-${shift*dir}`, category:"sozel", type:"Harf Kaydırma", level, prompt,
+    hint:`${mode==="sifrele"?"":"Kaydırmayı ters yönde uygula. "}Alfabe: ${ALPHABET.join(" ")} (sona gelince başa dön).`,
+    kind:"text", verify:(v)=>normalizeTR(v)===answer, solutionText:`${answer} (${shift} harf)` };
 }
 
 export function genAnagram(level) {
-  const word = pick(WORD_BANK.filter(w => w.length >= (level >= 4 ? 6 : 5)));
+  const word = pickWord(w => level >= 4 ? w.length >= 6 : w.length <= level + 4);
   const chars = [...word]; let scrambled = word;
-  for (let attempt=0; attempt<12 && scrambled===word; attempt++) {
+  for (let attempt=0; attempt<50 && WORD_BANK.includes(scrambled); attempt++) {
     const shuffled=[...chars];
     for(let i=shuffled.length-1;i>0;i--){const j=randInt(0,i);[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
     scrambled=shuffled.join("");
   }
-  if (scrambled===word) scrambled=chars.slice(1).join("")+chars[0];
+  if (WORD_BANK.includes(scrambled)) scrambled=chars.slice(1).join("")+chars[0];
   const key=multisetKey(word);
   return { id:`anagram-${level}-${word}-${scrambled}`, category:"sozel", type:"Anagram", level,
     prompt:`"${scrambled}" harflerinin tamamını birer kez kullanarak anlamlı Türkçe sözcüğü yaz.`, hint:`${word.length} harfli bir sözcük.`, kind:"text",
-    verify:(v)=>{const clean=normalizeTR(v).replace(/[^A-ZÇĞİÖŞÜ]/g,"");return clean.length===word.length && multisetKey(clean)===key;}, solutionText:word };
+    verify:(v)=>{const clean=normalizeTR(v).replace(/[^A-ZÇĞİÖŞÜ]/g,"");return WORD_BANK.includes(clean) && multisetKey(clean)===key;}, solutionText:word };
 }
 
 export function genDeletedLetters(level) {
-  const word=pick(WORD_BANK.filter(w=>w.length>=6)); const dropCount=level<=2?1:2;
+  const word=pickWord(w=>w.length>=6); const dropCount=level<=2?1:2;
   const indices=[...Array(word.length).keys()]; const dropped=[];
   for(let k=0;k<dropCount;k++){const pos=randInt(0,indices.length-1);const idx=indices.splice(pos,1)[0];dropped.push(word[idx]);}
-  const remainingSorted=[...word].filter((_,i)=>!indices.includes(i)).sort((a,b)=>a.localeCompare(b,"tr-TR")).join("");
+  const remainingSorted=[...word].filter((_,i)=>indices.includes(i)).sort((a,b)=>a.localeCompare(b,"tr-TR")).join("");
   const droppedKey=multisetKey(dropped.join(""));
   return { id:`deleted-${level}-${word}-${remainingSorted}-${dropCount}`, category:"sozel", type:"Silinen Harfler", level,
     prompt:`Bir sözcükten ${dropCount} harf silinip kalanlar alfabetik sıralandı: ${remainingSorted}. Silinen harfleri yaz (örn: E veya EK).`,
@@ -53,12 +74,13 @@ export function genPyramid(level) {
   return {id:`pyramid-${level}-${signature}-${[...maskSet].sort().join("-")}`,category:"sayisal",type:"Sayı Piramidi",level,
     prompt:"Her kutudaki sayı, altındaki iki komşu kutunun toplamıdır. Eksik kutuları doldur.",hint:"Alt satırdan başlayarak komşu sayıları topla.",kind:"pyramid",
     rows:pyramidRows.map((row,r)=>row.map((val,c)=>({val,hidden:maskSet.has(`${r}:${c}`)}))),
-    verify:(answers)=>pyramidRows.every((row,r)=>row.every((val,c)=>!maskSet.has(`${r}:${c}`)||String(answers[`${r}:${c}`]??"").trim()!==""&&Number(answers[`${r}:${c}`])===val)),
+    verify:(answers)=>{const b=pyramidRows.map((row,r)=>row.map((val,c)=>{if(!maskSet.has(`${r}:${c}`))return val;const t=String(answers[`${r}:${c}`]??"").trim();return t===""?NaN:Number(t);}));
+      return b.every((row,r)=>row.every((v,c)=>Number.isInteger(v)&&v>0&&(r===b.length-1||v===b[r+1][c]+b[r+1][c+1])));},
     solutionText:pyramidRows.map(row=>row.join("  ")).join(" / ") };
 }
 
 export function genNumberPuzzle(level) {
-  const a=randInt(2,9), b=randInt(2,6), c=randInt(1,9); const multFirst=level>=3; const total=multFirst?a*b+c:a+c;
+  const a=randInt(2,5+level*4), b=randInt(2,3+level*2), c=randInt(1,level*9); const multFirst=level>=3; const total=multFirst?a*b+c:a+c;
   return {id:`num-${level}-${a}-${b}-${c}-${multFirst}`,category:"sayisal",type:"Sayı Bilmecesi",level,
     prompt:multFirst?`İşlem önceliğine dikkat et: ${a} × ${b} + ? = ${total}`:`Eşitliği sağlayan ? değerini bul: ${a} + ? = ${total}`,
     hint:multFirst?"Önce çarpma işlemini yap, sonra eksik sayıyı bul.":"Toplamdan bilinen sayıyı çıkar.",kind:"number",verify:(v)=>String(v).trim()!==""&&Number(v)===c,solutionText:String(c)};
@@ -66,7 +88,8 @@ export function genNumberPuzzle(level) {
 
 export function genInequality(level) {
   const n=level<=2?3:4; const base=Array.from({length:n},(_,i)=>i+1);
-  const grid=Array.from({length:n},(_,r)=>base.map((_,c)=>base[(r+c)%n]));
+  const sym=shuffle(base), ro=shuffle(base), co=shuffle(base);
+  const grid=ro.map(r=>co.map(c=>sym[(r+c)%n]));
   const hOps=Array.from({length:n},(_,r)=>Array.from({length:n-1},(_,c)=>grid[r][c]<grid[r][c+1]?"<":">"));
   const fixed=new Set(); for(let i=0;i<n;i++)fixed.add(`${i}:${i}`);
   // Additional clues keep the generated Latin-square puzzle constrained and solvable.
@@ -79,30 +102,28 @@ export function genInequality(level) {
 }
 
 export function genTruthLiar(level) {
-  const scenarios = [
-    { statements:["Ali: Aramızda tam bir doğrucu var.","Bora: Ali yalancıdır."],
-      options:["Ali: Doğrucu, Bora: Yalancı","Ali: Yalancı, Bora: Doğrucu","İkisi de doğrucu"], answer:0,
-      explanation:"Ali doğrucu, Bora yalancıysa grupta tam bir doğrucu vardır. Bora'nın Ali'nin yalancı olduğu iddiası ise yanlıştır. Tersi varsayım kendi içinde çelişir." },
-    { statements:["Can: Derya yalancıdır.","Derya: İkimiz aynı gruptayız."],
-      options:["Can: Doğrucu, Derya: Yalancı","Can: Yalancı, Derya: Doğrucu","İkisi de yalancı"], answer:0,
-      explanation:"Can doğrucu, Derya yalancı olduğunda Derya'nın aynı grupta oldukları iddiası yanlıştır. Diğer olasılıkta Derya'nın sözü kendi rolüyle çelişir." },
-    { statements:["Ali: Aramızda tam üç doğrucu var.","Bora: Ali yalancıdır.","Cem: Bora yalancıdır."],
-      options:["Ali: Yalancı, Bora: Doğrucu, Cem: Yalancı","Ali: Doğrucu, Bora: Yalancı, Cem: Doğrucu","Üçü de yalancı"], answer:0,
-      explanation:"Ali'nin sözü yanlıştır; Bora'nın Ali'nin yalancı olduğu sözü doğrudur; Cem'in Bora'nın yalancı olduğu sözü yanlıştır. Böylece tek tutarlı dağılım oluşur." }
-  ];
-  const s = level <= 2 ? scenarios[0] : level <= 4 ? scenarios[1] : scenarios[2];
-  return { id:`truth-${level}-scenario-${scenarios.indexOf(s)}`, category:"mantik", type:"Doğru-Yalan", level,
-    prompt:`Bir adada herkes ya daima doğru ya da daima yalan söylüyor. ${s.statements.join(" ")} Tutarlı rol dağılımını seç.`,
-    hint:"Her kişinin sözünü, doğru mu yoksa yalan mı söylediği varsayımıyla ayrı ayrı denetle.", kind:"choice", options:s.options,
-    verify:(v)=>v===s.options[s.answer], solutionText:`${s.options[s.answer]}. ${s.explanation}` };
+  const n=level<=2?2:level<=4?3:4; const names=["Ali","Bora","Cem","Derya"].slice(0,n);
+  const all=Array.from({length:2**n},(_,m)=>names.map((_,i)=>Boolean(m>>i&1)));
+  const claim=(i)=>{const j=(i+randInt(1,n-1))%n, k=randInt(0,n), t=names[j];
+    return pick([[`${t} doğrucudur.`,r=>r[j]],[`${t} yalancıdır.`,r=>!r[j]],[`${t} ile ben aynı türdeniz.`,r=>r[i]===r[j]],[`${t} ile ben farklı türdeniz.`,r=>r[i]!==r[j]],[`Aramızda tam ${k} doğrucu var.`,r=>r.filter(Boolean).length===k]]);};
+  let claims, sols;
+  do { claims=names.map((_,i)=>claim(i)); sols=all.filter(r=>claims.every(([,f],i)=>f(r)===r[i])); } while(sols.length!==1);
+  const label=(r)=>names.map((x,i)=>`${x}: ${r[i]?"Doğrucu":"Yalancı"}`).join(", ");
+  const answer=label(sols[0]);
+  const options=shuffle([answer,...shuffle(all.map(label).filter(x=>x!==answer)).slice(0,3)]);
+  const text=claims.map(([t],i)=>`${names[i]}: “${t}”`).join(" ");
+  return { id:`truth-${level}-${text}`, category:"mantik", type:"Doğru-Yalan", level,
+    prompt:`Bir adada herkes ya daima doğru ya da daima yalan söylüyor. ${text} Tutarlı rol dağılımını seç.`,
+    hint:`${names[0]} ${sols[0][0]?"doğrucu":"yalancı"}. Diğerlerini buna göre sına.`, kind:"choice", options,
+    verify:(v)=>v===answer, solutionText:answer };
 }
 
 export function genLights(level) {
   const size=level<=3?3:4; const target=Array.from({length:size*size},()=>true); const state=[...target];
   const toggle=(arr,idx)=>{const r=Math.floor(idx/size),c=idx%size;[[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([nr,nc])=>{if(nr>=0&&nr<size&&nc>=0&&nc<size){const i=nr*size+nc;arr[i]=!arr[i];}});};
-  const scrambleMoves=level<=2?2:level<=4?4:6; const moves=[];for(let m=0;m<scrambleMoves;m++){const idx=randInt(0,size*size-1);moves.push(idx);toggle(state,idx);}
+  const scrambleMoves=level<=2?2:level<=4?4:6; const moves=[];do{for(const idx of shuffle([...state.keys()]).slice(0,scrambleMoves)){moves.push(idx);toggle(state,idx);}}while(state.every(Boolean)&&!(moves.length=0));
   return {id:`lights-${level}-${size}-${state.map(x=>x?1:0).join("")}`,category:"mantik",type:"Lambalar",level,
-    prompt:`Bir lambaya dokunduğunda kendisiyle yatay ve dikey komşuları durum değiştirir. Tüm lambaları yak.`,hint:"Bir hamle beş hücreye kadar etki eder; kenarlarda daha az hücre değişir.",kind:"lights",size,initialState:state,toggle,verify:(arr)=>arr.every(Boolean),solutionText:"Tüm hücreler yanar durumda (sarı) olmalı."};
+    prompt:`Bir lambaya dokunduğunda kendisiyle yatay ve dikey komşuları durum değiştirir. Tüm lambaları yak.`,hint:"Bir hamle beş hücreye kadar etki eder; kenarlarda daha az hücre değişir.",kind:"lights",size,initialState:state,toggle,verify:(arr)=>arr.every(Boolean),solutionText:"Başlangıç tahtasında şu lambalara birer kez dokun: "+moves.map(i=>`${Math.floor(i/size)+1}. satır ${i%size+1}. sütun`).join("; ")};
 }
 
 export function genNumberGuess(level) {
