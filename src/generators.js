@@ -20,21 +20,28 @@ function pickWord(filter=()=>true){
   return word;
 }
 
+const TOPICS=[
+  ["Meyve","ELMA ARMUT ERİK ÜZÜM İNCİR KAYISI ŞEFTALİ KAVUN LİMON ÇİLEK"],
+  ["Sebze","DOMATES BİBER PATLICAN KABAK SOĞAN MARUL HAVUÇ TURP ISPANAK PIRASA"],
+  ["Yiyecek","EKMEK PEYNİR ZEYTİN YOĞURT ÇORBA BÖREK SİMİT REÇEL ŞEKER PİRİNÇ"],
+  ["Hayvan","ASLAN KAPLAN ZÜRAFA MAYMUN KOYUN TAVUK HOROZ YUNUS KİRPİ TİLKİ"],
+  ["Doğa","TEPE VADİ IRMAK KAYA ÇINAR LALE PAPATYA BAHAR GÖKYÜZÜ AYAZ"],
+  ["Eşya","SANDALYE DOLAP YATAK YASTIK PERDE AYNA SAAT TABAK ÇATAL KAŞIK"],
+  ["Meslek","DOKTOR HEMŞİRE MÜHENDİS MİMAR AVUKAT PİLOT KAPTAN TERZİ BERBER AŞÇI"],
+  ["Taşıt","UÇAK TREN GEMİ KAYIK OTOBÜS KAMYON TRAKTÖR ROKET VAPUR BİSİKLET"],
+  ["Yer","KASABA CADDE MEYDAN PAZAR MARKET MÜZE SİNEMA HASTANE ECZANE BELEDİYE"]
+].map(([name,list])=>[name,list.split(" ")]);
+function topicOf(word){const t=TOPICS.find(([,list])=>list.includes(word));return t?` Konu: ${t[0]}.`:"";}
+
 export function genCipherWord(level) {
   const shift=randInt(1,level<=2?2:level<=4?4:5), dir=pick([1,-1]);
   const word=pickWord(w=>w.length<=level+4);
-  const mode=pick(level>=3?["coz","sifrele","zikzak"]:["coz","sifrele"]);
-  const way=(d)=>d>0?"ileri":"geri";
-  const cipher=[...word].map((ch,i)=>shiftText(ch,shift*(mode==="zikzak"&&i%2?-dir:dir))).join("");
-  const answer=mode==="sifrele"?cipher:word;
-  const prompt={
-    coz:`Her harf Türk alfabesinde ${shift} harf ${way(dir)} kaydırıldı: ${cipher}. Gizli sözcüğü yaz.`,
-    sifrele:`${word} sözcüğünü şifrele: her harfi alfabede ${shift} harf ${way(dir)} kaydır.`,
-    zikzak:`Zikzak şifre: 1., 3., 5. harfler ${shift} harf ${way(dir)}, diğerleri ${shift} harf ${way(-dir)} kaydırıldı: ${cipher}. Gizli sözcüğü yaz.`
-  }[mode];
-  return { id:`cipher-${level}-${mode}-${word}-${shift*dir}`, category:"sozel", type:"Harf Kaydırma", level, prompt,
-    hint:`${mode==="sifrele"?"":"Kaydırmayı ters yönde uygula. "}Alfabe: ${ALPHABET.join(" ")} (sona gelince başa dön).`,
-    kind:"text", verify:(v)=>normalizeTR(v)===answer, solutionText:`${answer} (${shift} harf)` };
+  const way=dir>0?"ileri":"geri";
+  const cipher=shiftText(word,shift*dir);
+  const prompt=`Anlamlı bir sözcüğün her harfi alfabede ${shift} harf ${way} kaydırıldı: ${cipher}. Sözcüğü bul.`;
+  return { id:`cipher-${level}-${word}-${shift*dir}`, category:"sozel", type:"Harf Kaydırma", level, prompt,
+    hint:`İlk harf ${word[0]}. Kaydırmayı ters yönde uygula. Alfabe: ${ALPHABET.join(" ")} (sona gelince başa dön).`,
+    kind:"text", verify:(v)=>normalizeTR(v)===word, solutionText:`${word} (${shift} harf)` };
 }
 
 export function genAnagram(level) {
@@ -48,21 +55,20 @@ export function genAnagram(level) {
   if (WORD_BANK.includes(scrambled)) scrambled=chars.slice(1).join("")+chars[0];
   const key=multisetKey(word);
   return { id:`anagram-${level}-${word}-${scrambled}`, category:"sozel", type:"Anagram", level,
-    prompt:`"${scrambled}" harflerinin tamamını birer kez kullanarak anlamlı Türkçe sözcüğü yaz.`, hint:`${word.length} harfli bir sözcük.`, kind:"text",
+    prompt:`"${scrambled}" harflerinin tamamını birer kez kullanarak anlamlı Türkçe sözcüğü yaz.${topicOf(word)}`, hint:`${word.length} harfli bir sözcük.`, kind:"text",
     verify:(v)=>{const clean=normalizeTR(v).replace(/[^A-ZÇĞİÖŞÜ]/g,"");return WORD_BANK.includes(clean) && multisetKey(clean)===key;}, solutionText:word };
 }
 
 export function genDeletedLetters(level) {
-  const word=pickWord(w=>w.length>=6); const dropCount=level<=2?1:2;
-  const indices=[...Array(word.length).keys()]; const dropped=[];
-  for(let k=0;k<dropCount;k++){const pos=randInt(0,indices.length-1);const idx=indices.splice(pos,1)[0];dropped.push(word[idx]);}
-  const remainingSorted=[...word].filter((_,i)=>indices.includes(i)).sort((a,b)=>a.localeCompare(b,"tr-TR")).join("");
-  const droppedKey=multisetKey(dropped.join(""));
-  return { id:`deleted-${level}-${word}-${remainingSorted}-${dropCount}`, category:"sozel", type:"Silinen Harfler", level,
-    prompt:`Bir sözcükten ${dropCount} harf silinip kalanlar alfabetik sıralandı: ${remainingSorted}. Silinen harfleri yaz (örn: E veya EK).`,
-    hint:`Orijinal sözcük ${word.length} harfli.`, kind:"text",
-    verify:(v)=>{const clean=normalizeTR(v).replace(/[^A-ZÇĞİÖŞÜ]/g,"");return clean.length===dropCount && multisetKey(clean)===droppedKey;},
-    solutionText:`${dropped.sort((a,b)=>a.localeCompare(b,"tr-TR")).join(", ")} (kaynak sözcük: ${word})` };
+  const word=pickWord(w=>w.length>=5 && w.length<=level+5); const count=level<=2?1:2;
+  const gaps=shuffle([...word].map((_,i)=>i).slice(1)).slice(0,count).sort((a,b)=>a-b);
+  const shown=[...word].map((c,i)=>gaps.includes(i)?"_":c).join(" ");
+  const fill=(t)=>{let k=0;return [...word].map((c,i)=>gaps.includes(i)?t[k++]:c).join("");};
+  return { id:`gap-${level}-${word}-${gaps.join("")}`, category:"sozel", type:"Eksik Harfler", level,
+    prompt:`Sözcüğü tamamla: ${shown}${topicOf(word)?" ·"+topicOf(word):""}`, hint:`Eksik harflerden biri: ${word[gaps[0]]}`, kind:"text",
+    verify:(v)=>{const t=normalizeTR(v).replace(/[^A-ZÇĞİÖŞÜ]/g,"");const full=t.length===count?fill(t):t;
+      return full.length===word.length && WORD_BANK.includes(full) && [...word].every((c,i)=>gaps.includes(i)||full[i]===c);},
+    solutionText:`${word} (eksik: ${gaps.map(i=>word[i]).join(", ")})` };
 }
 
 export function genPyramid(level) {
@@ -80,10 +86,19 @@ export function genPyramid(level) {
 }
 
 export function genNumberPuzzle(level) {
-  const a=randInt(2,5+level*4), b=randInt(2,3+level*2), c=randInt(1,level*9); const multFirst=level>=3; const total=multFirst?a*b+c:a+c;
-  return {id:`num-${level}-${a}-${b}-${c}-${multFirst}`,category:"sayisal",type:"Sayı Bilmecesi",level,
-    prompt:multFirst?`İşlem önceliğine dikkat et: ${a} × ${b} + ? = ${total}`:`Eşitliği sağlayan ? değerini bul: ${a} + ? = ${total}`,
-    hint:multFirst?"Önce çarpma işlemini yap, sonra eksik sayıyı bul.":"Toplamdan bilinen sayıyı çıkar.",kind:"number",verify:(v)=>String(v).trim()!==""&&Number(v)===c,solutionText:String(c)};
+  const a=randInt(2,4+level*2), b=randInt(2,3+level), x=randInt(2,5+level*4);
+  const seq=(step,grow)=>{const l=[x];for(let k=0;k<4;k++)l.push(l[k]+step+grow*k);return l;};
+  const make={
+    topla:()=>[`${a} + ? = ${a+x}`,x], cikar:()=>[`${x+a} − ? = ${a}`,x],
+    dizi:()=>{const l=seq(b,0);return [`Sıradaki sayı: ${l.slice(0,4).join(", ")}, ?`,l[4]];},
+    carp:()=>[`${a} × ${b} + ? = ${a*b+x}`,x], bol:()=>[`? ÷ ${b} = ${x}`,x*b],
+    artan:()=>{const l=seq(b,1);return [`Sıradaki sayı: ${l.slice(0,4).join(", ")}, ?`,l[4]];},
+    iki:()=>[`? × ${a} − ${b} = ${x*a-b}`,x]
+  };
+  const kind=pick(level<=2?["topla","cikar","dizi"]:["carp","bol","artan","iki"]);
+  const [prompt,answer]=make[kind]();
+  return {id:`num-${level}-${kind}-${a}-${b}-${x}`,category:"sayisal",type:"Sayı Bilmecesi",level,prompt,
+    hint:kind==="dizi"||kind==="artan"?"Ardışık sayılar arasındaki farka bak.":"İşlemi tersinden yap.",kind:"number",verify:(v)=>String(v).trim()!==""&&Number(v)===answer,solutionText:String(answer)};
 }
 
 export function genInequality(level) {
@@ -130,8 +145,8 @@ export function genNumberGuess(level) {
   const digits=level<=2?3:4; const pool=[1,2,3,4,5,6,7,8,9]; const secret=[];
   while(secret.length<digits){const idx=randInt(0,pool.length-1);secret.push(pool.splice(idx,1)[0]);}
   const secretStr=secret.join("");
-  const evaluate=(guess)=>{const g=String(guess).trim();if(!new RegExp(`^[1-9]{${digits}}$`).test(g)||new Set(g).size!==digits)return {valid:false,plus:0,minus:0};let plus=0,minus=0;for(let i=0;i<digits;i++){if(g[i]===secretStr[i])plus++;else if(secretStr.includes(g[i]))minus++;}return {valid:true,plus,minus,won:plus===digits};};
-  return {id:`guess-${level}-${secretStr}`,category:"mantik",type:"Sayı Tahmini (+/-)",level,digits,prompt:`1–9 arasındaki ${digits} farklı rakamdan oluşan gizli sayıyı bul. Her tahmininde + doğru rakam/doğru konum, − doğru rakam/yanlış konum demektir.`,hint:`${digits} basamaklı, rakamları birbirinden farklı bir sayı gir.`,kind:"guess",evaluate,solutionText:secretStr};
+  const evaluate=(guess)=>{const g=String(guess).trim();if(!new RegExp(`^[1-9]{${digits}}$`).test(g)||new Set(g).size!==digits)return {valid:false,plus:0,minus:0};let plus=0,minus=0;for(let i=0;i<digits;i++){if(g[i]===secretStr[i])plus++;else if(secretStr.includes(g[i]))minus++;}return {valid:true,plus,minus,won:plus===digits,marks:[...g].map((c,i)=>c===secretStr[i]?"hit":secretStr.includes(c)?"near":"miss")};};
+  return {id:`guess-${level}-${secretStr}`,category:"mantik",type:"Sayı Tahmini (+/-)",level,digits,prompt:`1–9 arasındaki ${digits} farklı rakamdan oluşan gizli sayıyı bul. ${level<=3?"Her rakamın altında: ✓ doğru yerde, ↔ sayıda var ama yeri yanlış, ✗ sayıda yok.":"Uzman kuralı: yalnızca kaç rakamın doğru yerde, kaçının yanlış yerde olduğu söylenir."}`,hint:`${digits} basamaklı, rakamları birbirinden farklı bir sayı gir.`,kind:"guess",evaluate,solutionText:secretStr};
 }
 
 export const POOLS={sozel:[genCipherWord,genAnagram,genDeletedLetters],sayisal:[genPyramid,genNumberPuzzle,genInequality],mantik:[genTruthLiar,genLights,genNumberGuess]};
