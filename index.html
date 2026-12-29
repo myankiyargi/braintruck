@@ -4,15 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="BrainTruck ile sözel, sayısal ve mantıksal bulmacaları çöz; zihnini her gün geliştir.">
-  <title>BrainTruck — Zihnini Harekete Geçir</title>
+  <meta name="description" content="BrainTruck — Zeka Vakfı Onaylı Oyunlar. Sözel, sayısal ve mantıksal bulmacalarla zihnini her gün geliştir.">
+  <title>BrainTruck — Zeka Vakfı Onaylı Oyunlar</title>
+
+  <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrainTruck">
+  <meta property="og:title" content="BrainTruck — Zeka Vakfı Onaylı Oyunlar">
+  <meta property="og:description" content="Sözel, sayısal ve mantıksal bulmacalarla zihnini her gün geliştir. 3 kategori, 5 seviye ve günlük gelişim takibi.">
+  <meta property="og:url" content="https://myankiyargi.github.io/braintruck/">
+  <meta property="og:image" content="https://myankiyargi.github.io/braintruck/assets/logo.jpg">
+  <meta property="og:image:alt" content="BrainTruck — Zeka Vakfı Onaylı Oyunlar logosu">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BrainTruck — Zeka Vakfı Onaylı Oyunlar">
+  <meta name="twitter:description" content="Sözel, sayısal ve mantıksal bulmacalarla zihnini her gün geliştir.">
+  <meta name="twitter:image" content="https://myankiyargi.github.io/braintruck/assets/logo.jpg">
+
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/logo.jpg">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
   <main id="app">
     <section id="welcome-card" class="panel welcome-panel">
-      <div class="brand-mark">BT</div>
-      <p class="eyebrow">ZİHNİNİ HAREKETE GEÇİR</p>
+      <div class="brand-mark"><img src="assets/logo.jpg" alt="BrainTruck logosu" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>
+      <p class="eyebrow">ZEKA VAKFI ONAYLI OYUNLAR</p>
       <h1>Brain<span>Truck</span></h1>
       <p class="welcome-copy">Her gün biraz daha iyi düşün. Sözel, sayısal ve mantıksal bulmacalarla zihnini çalıştır.</p>
       <div class="welcome-features"><span>✦ 3 kategori</span><span>✦ 5 seviye</span><span>✦ Günlük gelişim</span></div>
@@ -22,7 +40,7 @@
 
     <section id="game-card" class="panel app-panel" hidden>
       <header class="topbar">
-        <button class="brand-button" id="home-btn" aria-label="Ana sayfa"><span class="brand-mark small">BT</span><span>BrainTruck</span></button>
+        <button class="brand-button" id="home-btn" aria-label="Ana sayfa"><span class="brand-mark small"><img src="assets/logo.jpg" alt="BrainTruck" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></span><span>BrainTruck</span></button>
         <div class="top-player"><span class="player-level" id="player-level">1</span><span><b id="player-rank">Çaylak</b><small id="player-xp">0 XP</small></span></div>
       </header>
       <div class="player-progress"><div class="progress-track"><span id="xp-progress"></span></div><small id="xp-next">Bir sonraki seviyeye 100 XP</small></div>
@@ -64,7 +82,7 @@
         <button class="back-link" id="achievements-back">← Ana sayfa</button><p class="eyebrow">KAZANDIKLARIN</p><h2>Başarılar</h2><p class="view-subtitle">Her adım, gelişiminin bir parçası.</p><div id="achievement-list" class="achievement-list"></div>
       </section>
       <section id="daily-view" class="view" hidden></section>
-      <footer class="app-footer"><span>BrainTruck</span><span>Her gün daha iyi düşün.</span></footer>
+      <footer class="app-footer"><span>BrainTruck — Zeka Vakfı Onaylı Oyunlar</span><span>Hazırlayan: Yankı Yargı</span></footer>
     </section>
   </main>
   <script src="src/main.js" type="module"></script>
