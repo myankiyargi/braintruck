@@ -48,9 +48,9 @@ export function board() {
 }
 export function result(st) {
   const box = el('div'), squares = LEVELS.map((_, i) => st.marks[i] ? '🟩' : '⬛').join('');
-  box.append(el('p', squares, 'squares'), el('p', `${st.ok}/6 doğru · ${st.points} puan · ${clock(st.secs)}. Yeni tur yarın.`));
+  box.append(el('p', squares, 'squares'), el('p', `${st.ok}/6 doğru · ${st.points} puan · ${clock(st.secs)}. Yeni sefer yarın.`));
   const share = button('Sonucu paylaş', async () => {
-    const text = `BrainTruck Günün Turu ${st.day}\n${squares} ${st.points} puan · ${clock(st.secs)}\n${location.origin}${location.pathname}`;
+    const text = `BrainTruck Günün Seferi ${st.day}\n${squares} ${st.points} puan · ${clock(st.secs)}\n${location.origin}${location.pathname}`;
     try { if (navigator.share) return await navigator.share({ text }); await navigator.clipboard.writeText(text); share.textContent = 'Kopyalandı'; } catch {}
   }, 'btn btn-primary game-submit');
   box.append(share);
