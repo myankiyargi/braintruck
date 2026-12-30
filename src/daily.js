@@ -61,13 +61,14 @@ export function initDaily(showView) {
     if (k === '⌫') cur = cur.slice(0, -1);
     else if (k === '⏎') {
       if (cur.length < 5) message = '5 harf yaz.';
-      else if (!/[AEIİOÖUÜ]/.test(cur)) message = 'Anlamlı bir sözcük yaz.';
+      else if (!/[AEIİOÖUÜ]/.test(cur) || /[AEIİOÖUÜ]{3}|[^AEIİOÖUÜ]{4}|(.)\1\1/.test(cur)) message = 'Anlamlı bir sözcük yaz.';
       else if (!(message = broken(cur) || '')) {
         rows.push(cur); cur = ''; write('braintruck.daily', { no, rows });
         if (done()) {
           const s = read('braintruck.dstats', { played: 0, won: 0, streak: 0, last: 0 }), won = rows.at(-1) === answer;
           s.played++; if (won) { s.won++; s.streak = s.last === no - 1 ? s.streak + 1 : 1; s.last = no; } else s.streak = 0;
           write('braintruck.dstats', s);
+          if (won && rows.length <= 2) write('braintruck.wordbest', 1);
         }
       }
     } else if (cur.length < 5) cur += k;
