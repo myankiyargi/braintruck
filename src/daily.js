@@ -91,7 +91,7 @@ export function initDaily(showView) {
     });
     view.append(b);
   }
-  const card = el('button', 'btn btn-primary daily-word', 'Günün Kelimesi: oyna'); card.addEventListener('click', open); $('dashboard').prepend(card);
+  const card = el('button', 'daily-word mode'); card.innerHTML = '<b>Günün Kelimesi</b><span class="tiles" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></span><small>Gizli kelime 5 harf · 6 hakkın var</small>'; card.addEventListener('click', open); $('dashboard').prepend(card);
   $('home-btn').setAttribute('title', 'Ana sayfa');
   document.addEventListener('keydown', e => {
     if (view.hidden || $('game-card').hidden || e.ctrlKey || e.metaKey) return;
