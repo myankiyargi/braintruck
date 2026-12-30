@@ -1,6 +1,6 @@
 import { generateQuestion } from './generators.js';
 import { initDaily } from './daily.js';
-import { LEVELS, load, saveDay, makeTour, result, board } from './gunturu.js';
+import { LEVELS, load, saveDay, makeTour, result, board, nameField } from './gunturu.js';
 
 const STORAGE_KEY = 'braintruck.profile.v2';
 const CATEGORY_NAMES = { sozel:'Sözel', sayisal:'Sayısal', mantik:'Mantık', karisik:'Karışık' };
@@ -122,4 +122,4 @@ initDaily(showView);
 
 const boardView=document.createElement('section');boardView.id='board-view';boardView.className='view';boardView.hidden=true;$('daily-view').after(boardView);
 const dashButton=(label,cls,fn)=>{const b=document.createElement('button');b.className=`btn ${cls} daily-word`;b.textContent=label;b.addEventListener('click',fn);return b;};
-$('dashboard').prepend(dashButton('Günün Turu: 6 soru, herkese aynı','btn-primary',startDaily),dashButton('Liderlik tablosu','btn-secondary',()=>{const back=dashButton('← Menü','btn-secondary',()=>showView('dashboard'));boardView.replaceChildren(back,board());showView('board-view');}));
+$('dashboard').prepend(dashButton('Günün Turu: 6 soru, herkese aynı','btn-primary',startDaily),dashButton('Liderlik tablosu','btn-secondary',()=>{const back=dashButton('← Menü','btn-secondary',()=>showView('dashboard'));boardView.replaceChildren(back,nameField(),board());showView('board-view');}));
