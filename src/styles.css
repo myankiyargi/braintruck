@@ -17,3 +17,10 @@
 
 .pyramid .cell{flex:0 1 58px;min-width:0}.ineq-row{gap:4px}
 .board{padding-left:22px;font-size:13px;line-height:2}.squares{font-size:28px;text-align:center}
+
+:root{--mech:#f2b705;--ink:#17140a}
+.btn-primary,.btn-primary:hover{background:var(--mech);color:var(--ink);box-shadow:none}
+.btn.mode,.daily-word.mode{display:block;width:100%;text-align:left;margin-bottom:12px;padding:16px 18px 16px 30px;border:0;border-radius:12px;color:var(--ink);background:repeating-linear-gradient(135deg,var(--ink) 0 6px,var(--mech) 6px 12px) left/12px 100% no-repeat,var(--mech);box-shadow:0 4px 0 #9a7300}
+.mode:active{transform:translateY(3px);box-shadow:0 1px 0 #9a7300}
+.mode b{display:block;font:700 20px 'Space Grotesk',sans-serif}.mode small{display:block;font-size:12px;font-weight:600}
+.tiles{display:flex;gap:4px;margin:8px 0}.tiles i{width:28px;height:30px;display:grid;place-items:center;border-radius:5px;background:var(--ink);color:var(--mech);font:700 15px 'Space Grotesk',sans-serif;font-style:normal}
