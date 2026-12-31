@@ -149,6 +149,7 @@ ZEKA VAKFI OYUNLARINDAN ESİNLENİLDİ|INSPIRED BY ZEKA VAKFI PUZZLES
 Zeka Vakfı Oyunlarından Esinlenilmiştir.|Inspired by Zeka Vakfı puzzles.
 Hazırlayan:|Made
 Günlük gelişim|Daily progress
+5 seviye|5 levels
 kategori|categories
 Oyuna Başla|Start Playing
 İlerlemen bu cihazda otomatik saklanır.|Progress is saved on this device.
@@ -275,7 +276,21 @@ if (typeof document !== 'undefined') {
     b.addEventListener('click', () => { try { localStorage.setItem('braintruck.lang', EN ? 'tr' : 'en'); } catch {} location.reload(); });
     host.append(b);
   };
-  toggle(document.getElementById('welcome-card')); toggle(document.querySelector('.app-footer'));
+  toggle(document.querySelector('.app-footer'));
+  const set = (lang) => { try { localStorage.setItem('braintruck.lang', lang); } catch {} try { sessionStorage.setItem('braintruck.welcome', '1'); } catch {} location.reload(); };
+  const welcome = document.getElementById('welcome-card'), app = document.getElementById('game-card');
+  const picker = document.createElement('div'); picker.style.cssText = 'display:flex;gap:8px;margin-bottom:14px';
+  [['tr', '🇹🇷 Türkçe'], ['en', '🇬🇧 English']].forEach(([lang, label]) => {
+    const b = document.createElement('button'), on = (lang === 'en') === EN; b.type = 'button'; b.className = 'btn'; b.textContent = label;
+    b.style.flex = '1'; b.setAttribute('aria-pressed', on);
+    if (on) b.style.cssText += ';background:#f2b705;border-color:#f2b705;color:#17140a';
+    b.addEventListener('click', () => { if (!on) set(lang); });
+    picker.append(b);
+  });
+  document.getElementById('login-btn').before(picker);
+  try { if (sessionStorage.getItem('braintruck.welcome')) { sessionStorage.removeItem('braintruck.welcome'); addEventListener('load', () => { app.hidden = true; welcome.hidden = false; }); } } catch {}
+  // Üstteki logo karşılama ekranını açar.
+  document.getElementById('home-btn').addEventListener('click', () => { app.hidden = true; welcome.hidden = false; scrollTo(0, 0); });
   if (EN) {
     document.documentElement.lang = 'en';
     const css = document.createElement('style'); css.textContent = '.daily-word.mode:has(.tiles){display:none!important}'; document.head.append(css);
