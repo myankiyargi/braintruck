@@ -1,4 +1,5 @@
 import { POOLS, seeded, shuffle } from './generators.js';
+import { EN } from './lang.js';
 import { SUPABASE_URL as URL_, SUPABASE_KEY as KEY } from './config.js';
 
 export const LEVELS = [1,2,2,3,3,4];
@@ -40,15 +41,32 @@ export async function syncTotal() {
 }
 syncTotal();
 document.addEventListener('visibilitychange', () => { if (document.hidden) syncTotal(); });
+function shareBtn(message) {
+  const b = button('Meydan oku', async () => {
+    const text = `${message()}\n${location.origin}${location.pathname}`;
+    try { if (navigator.share) return await navigator.share({ text }); await navigator.clipboard.writeText(text); b.textContent = 'Kopyalandı'; } catch {}
+  }, 'btn btn-primary game-submit');
+  return b;
+}
+export function challenge(tour, level) {
+  return shareBtn(() => EN ? `🚛🧠 I scored ${tour.points} points on BrainTruck level ${level} (${tour.ok}/3). Can you beat me?`
+    : `🚛🧠 BrainTruck ${level}. seviyede ${tour.points} puan yaptım (${tour.ok}/3). Beni geçebilir misin?`);
+}
 export function board() {
-  const box = el('div'), list = el('ol', '', 'board');
+  const box = el('div'), list = el('ol', '', 'board'), mine = el('p');
   const show = async (days) => {
-    list.replaceChildren(el('li', 'Yükleniyor…'));
+    list.replaceChildren(el('li', 'Yükleniyor…')); mine.textContent = '';
     try {
       if (!days) await syncTotal();
       const rows = days ? await rpc('leaderboard', { p_days: days }) : await rpc('leaderboard_total', {});
       list.replaceChildren(...rows.map(r => el('li', days ? `${r.nick} · ${r.total} puan · ${r.correct} doğru · ${clock(Number(r.secs))}` : `${r.nick} · ${r.total} puan`)));
       if (!rows.length) list.replaceChildren(el('li', 'Henüz skor yok. İlk sen ol!'));
+      const id = read('braintruck.player');
+      if (id) rpc('my_rank', { p_player: id, p_days: days }).then(([me]) => {
+        if (!me) return;
+        mine.textContent = `Senin sıran: ${me.pos}. · ${me.total} puan`;
+        const row = list.children[me.pos - 1]; if (row) row.style.outline = '2px solid #4bd5c5';
+      }).catch(() => {});
     } catch { list.replaceChildren(el('li', 'Tabloya ulaşılamadı. Biraz sonra tekrar dene.')); }
   };
   box.append(el('h3', 'Liderlik tablosu'));
@@ -56,14 +74,14 @@ export function board() {
   const tabs = el('div', '', 'tabs');
   const pick = (days, i) => { [...tabs.children].forEach((t, j) => t.classList.toggle('on', i === j)); show(days); };
   tabs.append(button('Bugün', () => pick(1, 0), 'tool-button'), button('Son 7 gün', () => pick(7, 1), 'tool-button'), button('Toplam puan', () => pick(0, 2), 'tool-button'));
-  box.append(tabs, list);
+  box.append(tabs, list, mine);
   pick(1, 0); return box;
 }
 export function result(st) {
   const box = el('div'), squares = LEVELS.map((_, i) => st.marks[i] ? '🟩' : '⬛').join('');
   box.append(el('p', squares, 'squares'), el('p', `${st.ok}/6 doğru · ${st.points} puan · ${clock(st.secs)}. Yeni sefer yarın.`));
   const share = button('Sonucu paylaş', async () => {
-    const text = `BrainTruck Günün Seferi ${st.day}\n${squares} ${st.points} puan · ${clock(st.secs)}\n${location.origin}${location.pathname}`;
+    const text = `BrainTruck ${EN ? 'Daily Run' : 'Günün Seferi'} ${st.day}\n${squares} ${st.points} ${EN ? 'points' : 'puan'} · ${clock(st.secs)}\n${location.origin}${location.pathname}`;
     try { if (navigator.share) return await navigator.share({ text }); await navigator.clipboard.writeText(text); share.textContent = 'Kopyalandı'; } catch {}
   }, 'btn btn-primary game-submit');
   box.append(share);
