@@ -1,6 +1,6 @@
 import { generateQuestion } from './generators.js';
 import { initDaily } from './daily.js';
-import { LEVELS, load, saveDay, makeTour, result, board, nameField } from './gunturu.js';
+import { LEVELS, load, saveDay, makeTour, result, board, nameField, challenge } from './gunturu.js';
 
 const STORAGE_KEY = 'braintruck.profile.v2';
 const CATEGORY_NAMES = { sozel:'Sözel', sayisal:'Sayısal', mantik:'Mantık', karisik:'Karışık' };
@@ -45,7 +45,7 @@ function dailyEnd(){liveTour=false;activeQuestion=null;questionSolved=true;$('ho
 function showSummary(){if(daily)return dailyEnd();liveTour=false;try{localStorage.removeItem(TOUR_KEY);}catch{}activeQuestion=null;questionSolved=true;$('howto')?.remove();setTourChrome(false);$('feedback').hidden=true;
   $('deck-title').textContent=tour.ok===TOUR?'Kusursuz tur!':'Tur tamamlandı';$('deck-desc').textContent=`${TOUR} sorudan ${tour.ok} doğru · +${tour.points} puan`;
   const stars=document.createElement('p');stars.className='tour-stars';stars.textContent='★'.repeat(tour.ok)+'☆'.repeat(TOUR-tour.ok);stars.setAttribute('aria-label',`${TOUR} yıldızdan ${tour.ok}`);
-  $('deck-body').replaceChildren(stars);addSubmit($('deck-body'),'Yeni tur',newTour);addSubmit($('deck-body'),'Başka seviye seç',()=>showLevels(selectedCategory));beep(523,659,784,1047);if(tour.ok===TOUR){profile.flawless++;}checkAchievements();}
+  $('deck-body').replaceChildren(stars);addSubmit($('deck-body'),'Yeni tur',newTour);addSubmit($('deck-body'),'Başka seviye seç',()=>showLevels(selectedCategory));beep(523,659,784,1047);$('deck-body').append(challenge(tour,selectedLevel));if(tour.ok===TOUR){profile.flawless++;}checkAchievements();}
 const HOWTO={'Harf Kaydırma':'Örnek: 1 harf ileri kaydırılmış “LBŞ” için her harfi 1 geri al: KAR.','Anagram':'Örnek: “TAAS” harfleri SAAT olur.','Eksik Harfler':'Boşluklara gelen harfleri ya da sözcüğün tamamını yaz.','Sayı Piramidi':'Örnek: altta 2 ve 3 varsa üstlerindeki kutu 5 olur.','Sayı Bilmecesi':'? yerine gelen sayıyı yaz. Dizilerde farklara bak.','Sayı Eşitsizliği':'Kutulara dokunup sayı yaz. 2 < 3 gibi işaretler doğru olmalı.','Doğru-Yalan':'Birini doğrucu varsay; çelişki çıkarsa yalancıdır.','Lambalar':'Bir lambaya dokun, komşularının da değiştiğini gör.','Sayı Tahmini (+/-)':'Bir tahmin yaz, gelen işaretlere göre rakamları değiştir.'};
 function showHowTo(type){$('howto')?.remove();let seen=[];try{seen=JSON.parse(localStorage.getItem('braintruck.howto'))||[];}catch{}
   const box=document.createElement('details');box.id='howto';box.open=!seen.includes(type);const head=document.createElement('summary');head.textContent='Nasıl oynanır?';const p=document.createElement('p');p.textContent=HOWTO[type]||'';box.append(head,p);$('deck-desc').after(box);
