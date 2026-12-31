@@ -31,13 +31,23 @@ async function rpc(name, body) {
   if (!r.ok) throw new Error(r.status);
   return r.status === 204 ? null : r.json();
 }
+// Ana ekrandaki toplam puanı sunucuya yollar (kullanıcı adı varsa).
+export async function syncTotal() {
+  const p = read('braintruck.profile.v2'), nick = read('braintruck.nick');
+  if (!URL_ || !KEY || !nick || !p?.score) return;
+  let id = read('braintruck.player'); if (!id) { id = crypto.randomUUID(); write('braintruck.player', id); }
+  try { await rpc('submit_total', { p_player: id, p_nick: nick, p_total: p.score, p_solved: p.solved }); } catch {}
+}
+syncTotal();
+document.addEventListener('visibilitychange', () => { if (document.hidden) syncTotal(); });
 export function board() {
   const box = el('div'), list = el('ol', '', 'board');
   const show = async (days) => {
     list.replaceChildren(el('li', 'Yükleniyor…'));
     try {
-      const rows = await rpc('leaderboard', { p_days: days });
-      list.replaceChildren(...rows.map(r => el('li', `${r.nick} · ${r.total} puan · ${r.correct} doğru · ${clock(Number(r.secs))}`)));
+      if (!days) await syncTotal();
+      const rows = days ? await rpc('leaderboard', { p_days: days }) : await rpc('leaderboard_total', {});
+      list.replaceChildren(...rows.map(r => el('li', days ? `${r.nick} · ${r.total} puan · ${r.correct} doğru · ${clock(Number(r.secs))}` : `${r.nick} · ${r.total} puan`)));
       if (!rows.length) list.replaceChildren(el('li', 'Henüz skor yok. İlk sen ol!'));
     } catch { list.replaceChildren(el('li', 'Tabloya ulaşılamadı. Biraz sonra tekrar dene.')); }
   };
@@ -45,7 +55,7 @@ export function board() {
   if (!URL_ || !KEY) { box.append(el('p', 'Liderlik tablosu henüz kurulmadı.')); return box; }
   const tabs = el('div', '', 'tabs');
   const pick = (days, i) => { [...tabs.children].forEach((t, j) => t.classList.toggle('on', i === j)); show(days); };
-  tabs.append(button('Bugün', () => pick(1, 0), 'tool-button'), button('Son 7 gün', () => pick(7, 1), 'tool-button'));
+  tabs.append(button('Bugün', () => pick(1, 0), 'tool-button'), button('Son 7 gün', () => pick(7, 1), 'tool-button'), button('Toplam puan', () => pick(0, 2), 'tool-button'));
   box.append(tabs, list);
   pick(1, 0); return box;
 }
