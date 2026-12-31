@@ -43,8 +43,11 @@ export function board() {
   };
   box.append(el('h3', 'Liderlik tablosu'));
   if (!URL_ || !KEY) { box.append(el('p', 'Liderlik tablosu henüz kurulmadı.')); return box; }
-  box.append(button('Bugün', () => show(1), 'tool-button'), button('Son 7 gün', () => show(7), 'tool-button'), list);
-  show(1); return box;
+  const tabs = el('div', '', 'tabs');
+  const pick = (days, i) => { [...tabs.children].forEach((t, j) => t.classList.toggle('on', i === j)); show(days); };
+  tabs.append(button('Bugün', () => pick(1, 0), 'tool-button'), button('Son 7 gün', () => pick(7, 1), 'tool-button'));
+  box.append(tabs, list);
+  pick(1, 0); return box;
 }
 export function result(st) {
   const box = el('div'), squares = LEVELS.map((_, i) => st.marks[i] ? '🟩' : '⬛').join('');
