@@ -252,6 +252,8 @@ Her adım, gelişiminin bir parçası.|Every step counts.
 Emin misin? Silmek için tekrar dokun|Sure? Tap again to erase
 Ses açık|Sound on
 Ses kapalı|Sound off
+Meydan oku|Challenge a friend
+Senin sıran:|Your rank:
 Menü|Menu
 puan|points
 doğru|correct`.split('\n').map((l) => [l.slice(0, l.lastIndexOf('|')), l.slice(l.lastIndexOf('|') + 1)]);
