@@ -153,7 +153,7 @@ export function genTruthLiar(level) {
   const options=shuffle([answer,...shuffle(all.map(label).filter(x=>x!==answer)).slice(0,[3,3,5,5,7][level-1])]);
   const text=claims.map(([t],i)=>`${names[i]}: “${t}”`).join(" ");
   return { id:`truth-${level}-${text}`, category:"mantik", type:"Doğru-Yalan", level,
-    prompt:`Bir adada herkes ya daima doğru ya da daima yalan söylüyor. ${text} Tutarlı rol dağılımını seç.`,
+    prompt:`Bir adada herkes ya daima doğru ya da daima yalan söylüyor.\n${text.replace(/ (?=\S+: “)/g,"\n")}\nTutarlı rol dağılımını seç.`,
     hint:`${names[0]} ${sols[0][0]?"doğrucu":"yalancı"}. Diğerlerini buna göre sına.`, kind:"choice", options,
     verify:(v)=>v===answer, solutionText:answer };
 }
