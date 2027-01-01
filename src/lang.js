@@ -301,3 +301,26 @@ if (typeof document !== 'undefined') {
       .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder'] });
   }
 }
+
+// "Ana ekrana ekle" düğmesi. Uygulama olarak açıldıysa görünmez.
+if (typeof document !== 'undefined' && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone && !document.referrer.startsWith('android-app://')) {
+  let prompt = null;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const help = ios
+    ? (EN ? 'In Safari, tap Share, then “Add to Home Screen”.' : 'Safari’de Paylaş’a, sonra “Ana Ekrana Ekle”ye dokun.')
+    : (EN ? 'Open the browser menu (⋮) and choose “Add to Home screen” or “Install app”.' : 'Tarayıcı menüsünü (⋮) aç, “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.');
+  const boxes = ['welcome-card', 'dashboard'].map((id) => {
+    const host = document.getElementById(id);
+    const box = document.createElement('div'), b = document.createElement('button'), note = document.createElement('p');
+    box.style.marginTop = '12px'; b.type = 'button'; b.className = 'btn'; b.style.width = '100%';
+    b.textContent = EN ? '📲 Add to home screen' : '📲 Ana ekrana ekle';
+    note.hidden = true; note.textContent = help; note.style.cssText = 'font-size:13px;margin:8px 0 0';
+    b.addEventListener('click', async () => {
+      if (!prompt) { note.hidden = false; return; }
+      prompt.prompt(); await prompt.userChoice; prompt = null;
+    });
+    box.append(b, note); host.append(box); return box;
+  });
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; });
+  addEventListener('appinstalled', () => boxes.forEach((box) => box.remove()));
+}
