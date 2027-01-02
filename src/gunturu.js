@@ -1,3 +1,4 @@
+import './okul.js';
 import { POOLS, seeded, shuffle } from './generators.js';
 import { EN } from './lang.js';
 import { SUPABASE_URL as URL_, SUPABASE_KEY as KEY } from './config.js';
